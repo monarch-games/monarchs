@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo Leveling System - Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white overflow-hidden">
+    <canvas id="three-canvas"></canvas>
+    <div class="scanlines"></div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="fixed inset-0 pointer-events-none z-20 flex flex-col p-6">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-start">
+            <div class="hud-border p-4 pointer-events-auto flex flex-col gap-1 pop-in">
+                <div class="text-blue-400 font-bold text-xl tracking-widest uppercase">Player: USER</div>
+                <div class="text-xs text-blue-300">JOB: SHADOW MONARCH</div>
+                <div class="w-48 h-2 bg-gray-800 mt-2 border border-blue-500 overflow-hidden">
+                    <div id="exp-bar" class="h-full bg-blue-500 shadow-[0_0_10px_#3b82f6]" style="width: 0%"></div>
+                </div>
+                <div class="text-[10px] text-right mt-1">EXP: <span id="exp-val">0</span> / 20</div>
+            </div>
+            
+            <div class="hud-border p-4 pointer-events-auto flex flex-col items-end pop-in">
+                <div class="text-purple-500 font-bold text-lg">QUEST INFO</div>
+                <div class="text-xs text-purple-300">DAILY: BUY CURRENCY</div>
+                <div class="text-[10px] text-gray-400 mt-1">TIME LEFT: ∞</div>
+            </div>
+        </div>
+
+        <!-- Center Content -->
+        <div id="main-content" class="flex-grow flex items-center justify-center pointer-events-auto">
+            <div id="app-router" class="w-full max-w-6xl h-[70vh] overflow-y-auto p-4 flex flex-wrap justify-center gap-6">
+                <!-- Landing / Shop will be injected here -->
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex justify-between items-end">
+            <div class="hud-border p-3 pointer-events-auto pop-in">
+                <button id="admin-btn" class="text-xs text-gray-500 hover:text-blue-400 transition-colors">SYSTEM_DEBUG_0x7784</button>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://wa.me/6582013679" target="_blank" class="hud-border p-4 pointer-events-auto flex items-center gap-3 hover:bg-green-900/30 transition-all group">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-6 h-6" alt="WhatsApp">
+                    <span class="text-green-400 font-bold group-hover:scale-105 transition-transform">CONTACT_SHADOW</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+        <div class="hud-border p-8 w-full max-w-md text-center">
+            <h2 class="text-2xl text-blue-400 mb-6 font-bold tracking-tighter">AUTHENTICATION REQUIRED</h2>
+            <input type="password" id="admin-code" placeholder="ENTER SYSTEM KEY" class="w-full bg-black border-2 border-blue-900 p-3 mb-4 text-center text-blue-400 tracking-widest focus:border-blue-500 outline-none">
+            <div class="flex gap-4">
+                <button onclick="closeAdmin()" class="flex-1 border border-red-900 p-2 text-red-500 hover:bg-red-950">CANCEL</button>
+                <button onclick="loginAdmin()" class="flex-1 border border-blue-900 p-2 text-blue-500 hover:bg-blue-950">ACCESS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Overlay) -->
+    <div id="admin-dashboard" class="fixed inset-0 bg-black z-[60] hidden flex flex-col p-10 overflow-y-auto">
+        <div class="flex justify-between items-center mb-10">
+            <h1 class="text-4xl font-bold text-blue-400">ADMIN_DASHBOARD</h1>
+            <button onclick="logoutAdmin()" class="text-red-500 border border-red-500 px-4 py-2 hover:bg-red-500/10">TERMINATE_SESSION</button>
+        </div>
+        <div id="orders-list" class="grid gap-4"></div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
